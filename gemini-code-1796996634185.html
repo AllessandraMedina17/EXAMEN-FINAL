@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Tareas e IA | Pulso Comercial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="tareas">
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-spacer"></div>
+      <a href="index.html" class="brand-logo">Pulso Comercial</a>
+      <div class="header-actions">
+        <a href="operaciones.html" class="btn-outline">Regístrate</a>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html" class="nav-link">Nosotros</a></li>
+        <li><a href="operaciones.html" class="nav-link active">Operaciones</a></li>
+        <li><a href="ofertas.html" class="nav-link">Ofertas</a></li>
+        <li><a href="soporte.html" class="nav-link">Soporte</a></li>
+      </ul>
+      <div class="nav-right-tools">
+        <span class="segment-badge">Segmento 3: Tareas Autónomas + IA</span>
+      </div>
+    </nav>
+  </header>
+
+  <div id="toast-notification" class="toast hidden" role="alert">
+    <span id="toast-icon">✔</span>
+    <span id="toast-message">Operación realizada con éxito.</span>
+  </div>
+
+  <main class="main-wrapper">
+    <section class="section-banner">
+      <div>
+        <span class="step-tag">Segmento 3 · Autonomía Operativa + Análisis IA</span>
+        <h2 id="task-workspace-heading">Continuar Operación: Registro</h2>
+        <p style="margin-top:0.3rem; color: var(--text-muted);">
+          Realiza tus gestiones de manera <strong>100% independiente</strong> o como <strong>tarea compartida</strong>, con recomendaciones de carga diaria generadas por IA.
+        </p>
+      </div>
+      <a href="operaciones.html" class="btn-outline" style="text-decoration:none;">← Volver a Operaciones</a>
+    </section>
+
+    <div class="tasks-ia-layout">
+      <!-- PANEL IZQUIERDO: Operación flexible (Independiente vs Compartida) -->
+      <div class="tasks-main-column">
+        <div class="card-panel">
+          <div class="operation-context-header">
+            <div>
+              <span class="badge-op" id="selected-op-badge">Operación en curso: Registro</span>
+              <h3 id="active-client-context" style="margin-top:0.35rem;">Cliente activo: Distribuidora El Sol S.A.C.</h3>
+            </div>
+
+            <div class="mode-switcher" role="group" aria-label="Modalidad de operación">
+              <button type="button" class="mode-btn active" id="btn-mode-indep">👤 Tarea Independiente</button>
+              <button type="button" class="mode-btn" id="btn-mode-shared">👥 Tarea Compartida</button>
+            </div>
+          </div>
+
+          <p class="mode-description" id="mode-description-text">
+            <strong>Modo Independiente activado:</strong> Puedes completar todo el flujo de registro, actualización o subida de datos sin depender de otras personas.
+          </p>
+
+          <div id="shared-assignee-box" class="shared-box hidden">
+            <label for="assignee-select"><strong>Compartir avance con:</strong></label>
+            <select id="assignee-select">
+              <option value="Andrea (Ventas)">Andrea (Ventas)</option>
+              <option value="Carlos (Almacén y Stock)">Carlos (Almacén y Stock)</option>
+              <option value="Lucía (Créditos y Cobranzas)">Lucía (Créditos y Cobranzas)</option>
+            </select>
+          </div>
+
+          <!-- Formulario para añadir nueva tarea/recordatorio -->
+          <form id="add-task-form" class="add-task-bar">
+            <input type="text" id="new-task-title" placeholder="Agregar tarea o recordatorio..." required />
+            <select id="new-task-priority" title="Prioridad comercial">
+              <option value="alta">Prioridad Alta (Margen alto)</option>
+              <option value="media" selected>Prioridad Media</option>
+              <option value="baja">Prioridad Baja</option>
+            </select>
+            <select id="new-task-effort" title="Carga de tiempo">
+              <option value="15">15 min (Ligera)</option>
+              <option value="30" selected>30 min (Media)</option>
+              <option value="60">60 min (Alta)</option>
+            </select>
+            <button type="submit" class="btn-primary">+ Agregar</button>
+          </form>
+
+          <div class="task-list-container" id="task-list"></div>
+        </div>
+      </div>
+
+      <!-- PANEL DERECHO: Sistema de IA de Carga y Recomendaciones -->
+      <aside class="ia-advisor-column">
+        <div class="ia-card">
+          <div class="ia-header">
+            <span class="ia-sparkle">✦</span>
+            <div>
+              <h3>Asistente IA de Carga Operativa</h3>
+              <small style="color: var(--text-muted);">Análisis según tus tareas y prioridades de la empresa</small>
+            </div>
+          </div>
+
+          <div class="workload-meter-box">
+            <div class="workload-labels">
+              <span>Carga diaria estimada</span>
+              <strong id="workload-percentage">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="workload-bar" style="width: 0%;"></div>
+            </div>
+            <small id="workload-summary" style="color: var(--text-muted);">Calculando carga...</small>
+          </div>
+
+          <div class="ia-recommendations">
+            <h4>Recomendaciones de organización</h4>
+            <div id="ia-recs-list" class="ia-recs-container"></div>
+          </div>
+
+          <button type="button" class="btn-ia-optimize" id="btn-ia-auto-sort">
+            ⚡ Reorganizar tareas por prioridad y margen
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left"><strong>Pulso Comercial</strong> © 2026</div>
+    <div class="footer-right">
+      <a href="soporte.html">Contáctanos</a>
+      <a href="soporte.html#faq">FAQ</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

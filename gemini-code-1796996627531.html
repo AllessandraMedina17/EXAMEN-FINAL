@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operaciones | Pulso Comercial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="operaciones">
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-spacer"></div>
+      <a href="index.html" class="brand-logo">Pulso Comercial</a>
+      <div class="header-actions">
+        <button class="btn-outline" onclick="showToast('Cuenta empresarial activa en sesión.')">Regístrate</button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html" class="nav-link">Nosotros</a></li>
+        <li><a href="operaciones.html" class="nav-link active">Operaciones</a></li>
+        <li><a href="ofertas.html" class="nav-link">Ofertas</a></li>
+        <li><a href="soporte.html" class="nav-link">Soporte</a></li>
+      </ul>
+      <div class="nav-right-tools">
+        <span class="segment-badge">Segmento 1: Almacenar Data</span>
+      </div>
+    </nav>
+  </header>
+
+  <div id="toast-notification" class="toast hidden" role="alert">
+    <span id="toast-icon">✔</span>
+    <span id="toast-message">Operación realizada con éxito.</span>
+  </div>
+
+  <main class="main-wrapper">
+    <div class="layout-grid-boceto">
+      
+      <!-- COLUMNA IZQUIERDA (Boceto) -->
+      <aside class="sidebar-card">
+        <div class="sidebar-header">
+          <h2>Operaciones</h2>
+          <button class="btn-guide-toggle" id="btn-toggle-guide" title="Activar o repetir guía interactiva">
+            ? Guía
+          </button>
+        </div>
+
+        <ul class="operations-list">
+          <li class="op-item active" data-op="registro" id="op-registro">
+            <span class="dot">•</span> Registro
+            <!-- GLOBO GUÍA PASO 1 -->
+            <div class="guide-popover step-1" id="guide-step-1">
+              <div class="guide-badge">1</div>
+              <div class="guide-content">
+                <strong>Descripción del paso 1</strong>
+                <p>Selecciona <b>Registro</b> para iniciar el guardado de nuevos clientes o prospectos en la nube.</p>
+                <button type="button" class="btn-guide-next" onclick="nextGuideStep(2)">Siguiente →</button>
+              </div>
+            </div>
+          </li>
+          <li class="op-item" data-op="actualizacion" id="op-actualizacion">
+            <span class="dot">•</span> Actualización de datos
+          </li>
+          <li class="op-item" data-op="subida" id="op-subida">
+            <span class="dot">•</span> Subida de datos
+          </li>
+          <li class="op-item" data-op="mas" id="op-mas">
+            <span class="dot">•</span> Más funciones...
+          </li>
+        </ul>
+      </aside>
+
+      <!-- COLUMNA DERECHA (Boceto) -->
+      <div class="workspace-area">
+        <div class="workspace-top-row">
+          <div class="step-description-box">
+            <span class="step-tag" id="op-step-tag">Paso 1 · Almacenamiento en la nube</span>
+            <h3 id="op-title">Registro de Nuevo Cliente</h3>
+            <p id="op-subtitle">Completa los datos esenciales sin campos innecesarios. Tu información quedará respaldada automáticamente.</p>
+          </div>
+
+          <div class="cloud-status-box" id="cloud-box">
+            <div class="cloud-indicator">
+              <span class="status-dot online"></span>
+              <div>
+                <strong>Nube Activa</strong>
+                <small id="saved-count-text">3 clientes guardados</small>
+              </div>
+            </div>
+
+            <!-- GLOBO GUÍA PASO 2 -->
+            <div class="guide-popover step-2" id="guide-step-2">
+              <div class="guide-badge">2</div>
+              <div class="guide-content">
+                <strong>Estado en la nube</strong>
+                <p>Aquí verificas que tus datos están sincronizados y seguros antes de finalizar el proceso.</p>
+                <button type="button" class="btn-guide-next" onclick="nextGuideStep(3)">Siguiente →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-description-card">
+          <form id="data-operation-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="client-name">Nombre del cliente o empresa *</label>
+                <input type="text" id="client-name" placeholder="Ej. Distribuidora El Sol S.A.C." required />
+              </div>
+
+              <div class="form-group">
+                <label for="client-contact">Teléfono o correo de contacto *</label>
+                <input type="text" id="client-contact" placeholder="Ej. ventas@elsol.com / 987654321" required />
+              </div>
+
+              <div class="form-group">
+                <label for="client-category">Rubro comercial</label>
+                <select id="client-category">
+                  <option value="Comercio minorista">Comercio minorista</option>
+                  <option value="Servicios profesionales">Servicios profesionales</option>
+                  <option value="Distribuidora / Mayorista">Distribuidora / Mayorista</option>
+                  <option value="Manufactura ligera">Manufactura ligera</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="client-notes">Nota rápida de seguimiento</label>
+                <input type="text" id="client-notes" placeholder="Ej. Solicita catálogo actualizado cada lunes" />
+              </div>
+            </div>
+
+            <div class="terms-check">
+              <input type="checkbox" id="accept-terms" checked />
+              <label for="accept-terms">
+                Confirmo que he revisado las condiciones comerciales y de privacidad de datos del cliente.
+              </label>
+            </div>
+          </form>
+
+          <div class="recent-records">
+            <h4>Registros almacenados recientemente</h4>
+            <ul id="records-list" class="records-ul"></ul>
+          </div>
+        </div>
+
+        <div class="workspace-bottom-row">
+          <!-- GLOBO GUÍA PASO 3 -->
+          <div class="guide-popover step-3" id="guide-step-3">
+            <div class="guide-badge">3</div>
+            <div class="guide-content">
+              <strong>Culminar y continuar</strong>
+              <p>Presiona <b>Continuar</b> para confirmar el guardado y organizar la operación de manera independiente o compartida.</p>
+              <button type="button" class="btn-guide-next" onclick="closeGuide()">¡Entendido!</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-continuar">
+            Continuar →
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left"><strong>Pulso Comercial</strong> © 2026</div>
+    <div class="footer-right">
+      <a href="soporte.html">Contáctanos</a>
+      <a href="soporte.html#faq">FAQ</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

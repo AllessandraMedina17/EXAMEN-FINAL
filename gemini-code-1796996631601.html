@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofertas | Pulso Comercial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="ofertas">
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-spacer"></div>
+      <a href="index.html" class="brand-logo">Pulso Comercial</a>
+      <div class="header-actions">
+        <a href="operaciones.html" class="btn-outline">Regístrate</a>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html" class="nav-link">Nosotros</a></li>
+        <li><a href="operaciones.html" class="nav-link">Operaciones</a></li>
+        <li><a href="ofertas.html" class="nav-link active">Ofertas</a></li>
+        <li><a href="soporte.html" class="nav-link">Soporte</a></li>
+      </ul>
+      <div class="nav-right-tools">
+        <span class="segment-badge">Segmento 2: Ventas y Ofertas</span>
+      </div>
+    </nav>
+  </header>
+
+  <div id="toast-notification" class="toast hidden" role="alert">
+    <span id="toast-icon">✔</span>
+    <span id="toast-message">Operación realizada con éxito.</span>
+  </div>
+
+  <main class="main-wrapper">
+    <section class="section-banner">
+      <div>
+        <span class="step-tag">Segmento 2 · Catálogo y Precios Actualizados</span>
+        <h2>Ofertas y Promociones de Pymes</h2>
+        <p style="margin-top:0.35rem; color: var(--text-muted);">
+          Difunde ofertas con precios verificados en tiempo real. Impulsa tu estrategia de 
+          <a href="soporte.html#term-venta-cruzada" class="tech-term-link" title="Ver definición en Soporte">Cross-Selling (Venta Cruzada)</a>, 
+          acelera la conversión en tu 
+          <a href="soporte.html#term-pipeline-ventas" class="tech-term-link" title="Ver definición en Soporte">Pipeline de Ventas</a> 
+          y reduce el 
+          <a href="soporte.html#term-churn-rate" class="tech-term-link" title="Ver definición en Soporte">Churn Rate</a>.
+        </p>
+      </div>
+      <button type="button" class="btn-primary" id="btn-new-offer">+ Publicar Oferta</button>
+    </section>
+
+    <!-- Panel desplegable para crear nueva oferta -->
+    <div id="new-offer-panel" class="card-panel hidden" style="margin-bottom: 1.5rem;">
+      <h3>Nueva oferta verificada</h3>
+      <form id="offer-form" class="offer-form-grid">
+        <input type="text" id="offer-title" placeholder="Título de la oferta" required />
+        <input type="text" id="offer-pyme" placeholder="Nombre de la Pyme" required />
+        <input type="text" id="offer-price" placeholder="Precio o descuento (ej. S/ 150 - 20% DCTO)" required />
+        <input type="text" id="offer-desc" placeholder="Breve descripción y stock disponible" required />
+        <button type="submit" class="btn-primary">Guardar y Publicar</button>
+      </form>
+    </div>
+
+    <!-- Tarjetas de ofertas de las Pymes -->
+    <section class="offers-grid" id="offers-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left"><strong>Pulso Comercial</strong> © 2026</div>
+    <div class="footer-right">
+      <a href="soporte.html">Contáctanos</a>
+      <a href="soporte.html#faq">FAQ</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
